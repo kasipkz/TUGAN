@@ -81,17 +81,27 @@ input{width:100%;padding:13px 16px;border:1px solid #ddd;border-radius:12px;marg
 .comment-sheet{position:fixed;bottom:60px;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:60vh;background:#fff;color:#000;border-radius:20px 20px 0 0;z-index:1000;display:flex;flex-direction:column;padding:14px}
 .comment-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #f0f0f0}
 .id-box{background:#FFF3CD;border:2px dashed #E6A800;border-radius:14px;padding:12px;text-align:center;margin:10px 0}
-.progress-wrap{width:100%;height:10px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
-.progress-bar{height:100%;width:0%;background:#fe2c55;transition:width .2s}
+.progress-wrap{width:100%;height:14px;background:#eee;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,#fe2c55,#ff6b6b);transition:width .3s}
+.upload-box{background:#FFF3CD;border:2px solid #FFC107;border-radius:14px;padding:12px;margin:10px 0;text-align:left;display:none}
+.upload-box.active{display:block}
+.upload-status{font-size:13px;font-weight:700;color:#664d03}
+.upload-detail{font-size:12px;color:#666;margin-top:4px}
+.upload-actions{display:flex;gap:8px;margin-top:8px}
+.upload-actions button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="loginPage" class="login-page"><div class="login-container"><div style="text-align:center;margin-bottom:20px"><div class="logo-circle">👨‍👩‍👧‍👦</div><div class="logo">Туыс-Туған</div><div class="subtitle">Сүйікті адамдармен байланыста бол</div></div><div class="login-card"><div class="login-title">Қош келдіңіз!</div><p class="login-desc">Отбасыңызбен бірге естеліктерді бөлісіңіз</p><div class="welcome-box"><div style="font-size:52px">👨‍👩‍👧‍👦 🍲 🫖</div><b>Отбасы • Дастархан • Естелік</b></div><input id="myName" placeholder="Атыңды жаз (мысалы: Ержан)"><input id="myCode" placeholder="Құпия кодты жаз"><button class="btn btn-primary" onclick="kiru()">КІРУ →</button><p id="errorMsg" style="color:red;text-align:center;font-size:13px"></p></div></div></div>
+<div id="loginPage" class="login-page"><div class="login-container"><div style="text-align:center;margin-bottom:20px"><div class="logo-circle">👨‍👩‍👧‍👦</div><div class="logo">Туыс-Туған</div><div class="subtitle">Сүйікті адамдармен байланыста бол</div></div><div class="login-card"><div class="login-title">Қош келдіңіз!</div><p class="login-desc">Отбасыңызбен бірге естеліктерді бөлісіңіз</p><div class="welcome-box"><div style="font-size:52px">👨‍👩‍👧‍👦 🍲 🫖</div><b>Отбасы • Дастархан • Естелік</b></div><input id="myName" placeholder="Атыңды жаз (мысалы: Ержан)"><input id="myCode" placeholder="Құпия кодты жаз"><button class="btn btn-primary" id="kiruBtn">КІРУ →</button><p id="errorMsg" style="color:red;text-align:center;font-size:13px"></p></div></div></div>
 <div id="appPage" class="hide">
 <div id="p1"><div class="feed" id="feed"></div></div>
 <div id="p2" class="hide"><div class="chat-page"><h2>Хаттар 💬</h2><div class="id-box"><p style="font-size:13px;color:#664d03">Сенің ID-ң - осыны туысыңа жібер:</p><b id="myIdBox" style="font-size:28px;letter-spacing:2px">T-0000</b><br><button onclick="copyMyId()" style="margin-top:6px;padding:8px 16px;background:#000;color:#fff;border:none;border-radius:20px;font-weight:bold">📋 ID-ді көшіру</button></div><button class="add-btn" onclick="showAddPerson()">➕ Туыс қосу (ID арқылы)</button><div id="addPersonBox" class="hide" style="border:1px solid #eee;border-radius:14px;padding:12px"><p style="font-size:13px;color:#666">Туысыңның ID-сін жаз, мысалы: <b>T-4821</b></p><input id="newPersonId" placeholder="ID жаз: T-4821"><input id="newPersonDesc" placeholder="Аты: Ерсін, Апам, Ағам"><button class="add-btn2" onclick="addPersonById()">✅ ID арқылы қосу</button></div><div id="chatList"></div><p id="noChat" style="text-align:center;color:#999;padding:20px">Әлі ешкім жоқ</p></div></div>
-<div id="pUpload" class="hide"><div style="background:#fff;color:#000;min-height:calc(100vh - 60px);padding:20px;text-align:center"><h2>➕ Жаңа видео</h2><p style="font-size:13px;color:#888">50МБ-ға дейін, превью автоматты жасалады ✅</p><input id="postText" placeholder="Сипаттама жаз..." style="margin-top:16px;text-align:center"><label style="display:block;padding:20px;background:#f5f5f5;border:2px dashed #ccc;border-radius:14px;margin:12px 0;cursor:pointer">📷 Сурет / 🎬 Видео таңдау<input type="file" id="postFile" accept="image/*,video/*" style="display:none"></label><p id="fileInfo" style="font-size:13px;color:gray"></p><div id="preview"></div><div class="progress-wrap" id="progressWrap"><div class="progress-bar" id="progressBar"></div></div><p id="progressText" style="font-size:13px;color:#666"></p><button id="publishBtn" onclick="postJasau()" style="width:200px;padding:15px;background:#fe2c55;color:#fff;border:none;border-radius:30px;font-size:18px;font-weight:bold;margin:12px auto;display:block">✦ Жариялау</button><p id="postMsg" style="color:green"></p><p id="uploadErr" style="color:red;font-size:13px"></p></div></div>
-<div id="p3" class="hide"><div class="profile"><div class="profile-top"><div class="dots" onclick="toggleMenu(event)">⋮</div><div id="hiddenMenu" class="hidden-menu hide"><div onclick="alert('Нұсқа: 5.1 - превью бар')">ℹ️ Нұсқа туралы</div><div onclick="alert('Шақыру коды: TUGAN-2027')">🔑 Шақыру коды</div><div onclick="fixMyId()" style="color:#E6A800;font-weight:700">🔄 ID-ді жаңарту</div><div onclick="shigu()">🚪 Шығу</div></div><div style="display:flex;gap:14px;align-items:center"><div class="prof-avatar-wrap" onclick="document.getElementById('avatarInput').click()"><img id="myAvatar" src="" class="prof-avatar"><div class="prof-add">📷<span>Аватар қосу</span></div></div><div><h2 id="profName" style="font-size:28px">Ержан</h2><p>ID: <b id="myId">T-0000</b></p><button onclick="copyMyId()" style="padding:6px 12px;background:rgba(0,0,0,.15);color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:bold">📋 ID-ді көшіру</button></div><input type="file" id="avatarInput" accept="image/*" style="display:none"></div><div class="profile-stats"><div class="stat" onclick="openPeople('likes')"><b id="cntLikes">0</b><span>Лайк</span></div><div class="stat" onclick="openPeople('following')"><b id="cntFollowing">0</b><span>Жазылым</span></div><div class="stat" onclick="openPeople('followers')"><b id="cntFollowers">0</b><span>Оқырман</span></div><div class="stat" onclick="openPeople('friends')"><b id="cntFriends">0</b><span>Дос</span></div><button class="edit-btn" onclick="editProfile()">Өңдеу</button></div><p id="bioText" style="color:#333;padding:12px 4px">Өзім туралы...</p></div><div class="tabs"><span class="tab active" onclick="setTab('all',this)">Барлығы</span><span class="tab" onclick="setTab('saved',this)">⭐ Сақталған</span><span class="tab" onclick="setTab('liked',this)">❤️ Ұнаған</span></div><div id="myPosts" class="grid3" style="margin-top:8px"></div><p id="noPost" style="text-align:center;color:#999;padding:20px">Әлі пост жоқ</p></div></div>
+<div id="pUpload" class="hide"><div style="background:#fff;color:#000;min-height:calc(100vh - 60px);padding:20px;text-align:center"><h2>➕ Жаңа видео</h2><p style="font-size:13px;color:#888">100МБ-ға дейін • Үзілсе жалғастырады ✅</p>
+<div id="resumeBox" class="upload-box"><div class="upload-status">⚠️ Аяқталмаған жүктеу бар!</div><div class="upload-detail" id="resumeText">Алдыңғы видео толық жүктелмеген</div><div class="upload-actions"><button onclick="resumeUpload()" style="background:#000;color:#fff">▶️ Жалғастыру</button><button onclick="cancelUpload(true)" style="background:#eee">🗑️ Өшіру</button></div></div>
+<input id="postText" placeholder="Сипаттама жаз..." style="margin-top:16px;text-align:center"><label style="display:block;padding:20px;background:#f5f5f5;border:2px dashed #ccc;border-radius:14px;margin:12px 0;cursor:pointer">📷 Сурет / 🎬 Видео таңдау<input type="file" id="postFile" accept="image/*,video/*" style="display:none"></label><p id="fileInfo" style="font-size:13px;color:gray"></p><div id="preview"></div>
+<div id="uploadBox" class="upload-box"><div class="upload-status" id="uploadStatus">📤 Жүктелуде...</div><div class="progress-wrap" id="progressWrap" style="display:block"><div class="progress-bar" id="progressBar"></div></div><div class="upload-detail" id="uploadDetail">0% • 0 / 0 МБ</div><div class="upload-detail" id="uploadSpeed">⚡ Жылдамдық: -</div><div class="upload-detail" id="uploadETA">⏳ Қалған уақыт: -</div><div class="upload-actions"><button id="pauseBtn" onclick="togglePauseUpload()" style="background:#FFC107">⏸️ Тоқтату</button><button onclick="cancelUpload(false)" style="background:#ff4444;color:#fff">✕ Болдырмау</button></div><p style="font-size:12px;color:#D32F2F;margin-top:8px;font-weight:700">⚠️ Жүктеліп жатқанда бетті жаппаңыз!</p></div>
+<p id="progressText" style="font-size:13px;color:#666"></p><button id="publishBtn" onclick="postJasau()" style="width:200px;padding:15px;background:#fe2c55;color:#fff;border:none;border-radius:30px;font-size:18px;font-weight:bold;margin:12px auto;display:block">✦ Жариялау</button><button id="retryBtn" onclick="retryUpload()" class="hide" style="width:200px;padding:14px;background:#000;color:#fff;border:none;border-radius:30px;font-size:16px;font-weight:bold;margin:8px auto;display:block">🔄 Қайта көру</button><p id="postMsg" style="color:green"></p><p id="uploadErr" style="color:red;font-size:13px"></p><p id="uploadLog" style="font-size:11px;color:#999;text-align:left;white-space:pre-wrap"></p></div></div>
+<div id="p3" class="hide"><div class="profile"><div class="profile-top"><div class="dots" onclick="toggleMenu(event)">⋮</div><div id="hiddenMenu" class="hidden-menu hide"><div onclick="alert('Нұсқа: 6.0 - Жүктеу бақылауы')">ℹ️ Нұсқа туралы</div><div onclick="alert('Шақыру коды: TUGAN-2027')">🔑 Шақыру коды</div><div onclick="fixMyId()" style="color:#E6A800;font-weight:700">🔄 ID-ді жаңарту</div><div onclick="shigu()">🚪 Шығу</div></div><div style="display:flex;gap:14px;align-items:center"><div class="prof-avatar-wrap" onclick="document.getElementById('avatarInput').click()"><img id="myAvatar" src="" class="prof-avatar"><div class="prof-add">📷<span>Аватар қосу</span></div></div><div><h2 id="profName" style="font-size:28px">Ержан</h2><p>ID: <b id="myId">T-0000</b></p><button onclick="copyMyId()" style="padding:6px 12px;background:rgba(0,0,0,.15);color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:bold">📋 ID-ді көшіру</button></div><input type="file" id="avatarInput" accept="image/*" style="display:none"></div><div class="profile-stats"><div class="stat" onclick="openPeople('likes')"><b id="cntLikes">0</b><span>Лайк</span></div><div class="stat" onclick="openPeople('following')"><b id="cntFollowing">0</b><span>Жазылым</span></div><div class="stat" onclick="openPeople('followers')"><b id="cntFollowers">0</b><span>Оқырман</span></div><div class="stat" onclick="openPeople('friends')"><b id="cntFriends">0</b><span>Дос</span></div><button class="edit-btn" onclick="editProfile()">Өңдеу</button></div><p id="bioText" style="color:#333;padding:12px 4px">Өзім туралы...</p></div><div class="tabs"><span class="tab active" onclick="setTab('all',this)">Барлығы</span><span class="tab" onclick="setTab('saved',this)">⭐ Сақталған</span><span class="tab" onclick="setTab('liked',this)">❤️ Ұнаған</span></div><div id="myPosts" class="grid3" style="margin-top:8px"></div><p id="noPost" style="text-align:center;color:#999;padding:20px">Әлі пост жоқ</p></div></div>
 <div class="nav"><button id="n1" class="on" onclick="bet(1)">Басты</button><button id="n2" onclick="bet(2)">Достар</button><button class="nav-plus" onclick="bet(0)">+</button><button onclick="bet(2)">Хаттар</button><button id="n3" onclick="bet(3)">Мен</button></div>
 </div>
 <div id="chatView" class="chat-view hide"><div class="chat-header"><span onclick="closeChat()" style="font-size:24px;cursor:pointer">←</span><img id="chatAvatar" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"><div style="flex:1"><b id="chatViewName">Адам</b><p style="font-size:12px;color:#22c55e">● желіде</p><p id="chatDebug" style="font-size:10px;color:#999"></p></div><span onclick="deletePerson()" style="font-size:20px;cursor:pointer">🗑️</span></div><div id="chatMsgs" class="chat-msgs"></div><div class="chat-input-bar"><input id="chatInput" placeholder="Хат жаз..." onkeydown="if(event.key==='Enter') sendChat()"><button class="send-btn" onclick="sendChat()">➤</button></div></div>
@@ -166,7 +176,28 @@ function closeChat(){document.getElementById('chatView').classList.add('hide'); 
 function openComments(id){currentCommentId=id; document.getElementById('commentSheet').classList.remove('hide'); loadComments();}
 function closeComments(){document.getElementById('commentSheet').classList.add('hide'); currentCommentId=null;}
 function loadComments(){if(!db||!currentCommentId) return; db.collection(COMM).where('postId','==',currentCommentId).get().then(function(s){var arr=[]; s.forEach(function(d){arr.push(d.data())}); arr.sort(function(a,b){return (a.ts||0)-(b.ts||0)}); var h=''; if(!arr.length) h='<p style="color:#999;text-align:center">Әлі комментарий жоқ</p>'; arr.forEach(function(c){h+='<div class="comment-row"><img src="'+av(c.from)+'" style="width:32px;height:32px;border-radius:50%"><div><b>'+c.from+'</b><p>'+(c.text||'')+'</p></div></div>';}); document.getElementById('commentList').innerHTML=h;});}
-function addComment(){var inp=document.getElementById('commentInput'); var v=inp.value.trim(); if(!v||!currentCommentId) return; inp.value=''; if(db) db.collection(COMM).add({postId:currentCommentId,from:myName,text:v,ts:Date.now()}).then(function(){loadComments();});}
+function addComment(){var inp=document.getElementById('commentInput'); var v=inp.value.trim(); if(!v||!currentCommentId) return; inp.value=''; if(db) db.collection(COMM).add({postId:currentCommentId,from:myName,text:v,ts:Date.now()}).then(function(){loadComments(); loadCommentCounts();});}
+var commentCounts={};
+var viewCounts={};
+function loadCommentCounts(){if(!db) return; db.collection(COMM).get().then(function(s){var m={}; s.forEach(function(d){var pid=d.data().postId; if(pid) m[pid]=(m[pid]||0)+1;}); commentCounts=m; render();});}
+function addView(id){ if(!id||viewCounts[id]) return; viewCounts[id]=1; if(db) db.collection(COL).doc(id).update({views:firebase.firestore.FieldValue.increment(1)}).catch(function(){}); }
+function score24(p){ var c=commentCounts[p.id]||0; var v=p.views||0; return v*1 + (p.likes||0)*3 + c*4; }
+function getFeedPosts(){
+  var now=Date.now();
+  var dayAgo=now-24*60*60*1000;
+  var last24=posts.filter(function(p){return (p.ts||0)>=dayAgo;});
+  var older=posts.filter(function(p){return (p.ts||0)<dayAgo;});
+  last24.sort(function(a,b){return score24(b)-score24(a);});
+  older.sort(function(a,b){return score24(b)-score24(a);});
+  var result=last24.concat(older);
+  var fresh=posts.filter(function(p){return (now-(p.ts||0))<3*3600000;}).sort(function(a,b){return b.ts-a.ts;});
+  fresh.forEach(function(fp,idx){
+    var pos=Math.min(result.length-1, 2+idx*4);
+    var oldIdx=result.indexOf(fp);
+    if(oldIdx>pos){ result.splice(oldIdx,1); result.splice(pos,0,fp); }
+  });
+  return result;
+}
 function compressImage(dataUrl,cb){var img=new Image(); img.onload=function(){var c=document.createElement('canvas'); var max=900; var w=img.width,h=img.height; if(w>max){h=h*max/w; w=max;} c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); cb(c.toDataURL('image/jpeg',0.65));}; img.src=dataUrl;}
 function makeVideoThumb(dataUrl,cb){
   var v=document.createElement('video'); v.muted=true; v.playsInline=true; v.preload='auto'; v.src=dataUrl;
@@ -176,12 +207,84 @@ function makeVideoThumb(dataUrl,cb){
   v.addEventListener('seeked',snap);
   setTimeout(function(){ if(!done) snap(); },3000);
 }
-function splitChunks(str){var out=[], size=700000; for(var i=0;i<str.length;i+=size) out.push(str.slice(i,i+size)); return out;}
-function startListening(){if(!db) return; db.collection(COL).onSnapshot(function(snap){var tmp=[]; snap.forEach(function(doc){if(deletedIds.indexOf(doc.id)>=0) return; var d=doc.data(); if(!d||!d.author) return; tmp.push({id:doc.id,author:d.author,text:d.text||'',type:d.type||'image',media:d.media||'',thumb:d.thumb||'',likes:d.likes||0,ts:d.ts||0,chunked:d.chunked||false});}); tmp.sort(function(a,b){return b.ts-a.ts}); posts=tmp; render(); updateCounts(); loadChunked();});}
+function splitChunks(str){var out=[], size=400000; for(var i=0;i<str.length;i+=size) out.push(str.slice(i,i+size)); return out;}
+function startListening(){if(!db) return; db.collection(COL).onSnapshot(function(snap){var tmp=[]; snap.forEach(function(doc){if(deletedIds.indexOf(doc.id)>=0) return; var d=doc.data(); if(!d||!d.author) return; tmp.push({id:doc.id,author:d.author,text:d.text||'',type:d.type||'image',media:d.media||'',thumb:d.thumb||'',likes:d.likes||0,views:d.views||0,ts:d.ts||0,chunked:d.chunked||false});}); tmp.sort(function(a,b){return b.ts-a.ts}); posts=tmp; render(); updateCounts(); loadChunked(); loadCommentCounts();});}
 function loadChunked(){posts.forEach(function(p){if(p.chunked && !p.media && !chunkLoading[p.id]){chunkLoading[p.id]=true; db.collection(CHUNK).where('postId','==',p.id).get().then(function(s){if(!s.empty){var parts=[]; s.forEach(function(doc){parts[doc.data().idx]=doc.data().data}); p.media=parts.join('');} chunkLoading[p.id]=false; render();}).catch(function(){chunkLoading[p.id]=false;});}});}
-function showApp(){document.getElementById('loginPage').classList.add('hide'); document.getElementById('appPage').classList.remove('hide'); document.getElementById('profName').innerText=myName; document.getElementById('myId').innerText=myId; document.getElementById('myIdBox').innerText=myId; document.getElementById('myAvatar').src=myAvatar; document.getElementById('bioText').innerText=myBio; bet(1); render(); renderChatList(); updateCounts(); startListening(); loadProfiles(); loadFollows(); saveMyProfile();}
-function kiru(){var n=document.getElementById('myName').value.trim(); var c=document.getElementById('myCode').value.trim().toUpperCase(); if(!n){document.getElementById('errorMsg').innerText='Атыңды жаз!';return;} if(c!=='TUGAN-2027'){document.getElementById('errorMsg').innerText='Код қате!';return;} myName=n; myId=getIdForName(n); var s=n.toLowerCase().replace(/\s+/g,'_'); myAvatar=localStorage.getItem('tuys_avatar_'+s)||'https://cdn-icons-png.flaticon.com/512/3135/3135715.png'; myBio=localStorage.getItem('tuys_bio_'+s)||'Өзім туралы...'; localStorage.setItem('tuys_name',myName); showApp();}
+function showApp(){document.getElementById('loginPage').classList.add('hide'); document.getElementById('appPage').classList.remove('hide'); document.getElementById('profName').innerText=myName; document.getElementById('myId').innerText=myId; document.getElementById('myIdBox').innerText=myId; document.getElementById('myAvatar').src=myAvatar; document.getElementById('bioText').innerText=myBio; bet(1); render(); renderChatList(); updateCounts(); startListening(); loadProfiles(); loadFollows(); saveMyProfile(); checkResume();}
+function kiru(){
+  var nEl=document.getElementById('myName');
+  var cEl=document.getElementById('myCode');
+  var err=document.getElementById('errorMsg');
+  var n=nEl?nEl.value.trim():'';
+  var c=cEl?cEl.value.trim().toUpperCase():'';
+  if(!n){err.innerText='Атыңды жаз!';return;}
+  if(c!=='TUGAN-2027'){err.innerText='Код қате! Дұрыс код: TUGAN-2027';return;}
+  err.innerText='';
+  myName=n; myId=getIdForName(n);
+  var s=n.toLowerCase().replace(/\s+/g,'_');
+  myAvatar=localStorage.getItem('tuys_avatar_'+s)||'https://cdn-icons-png.flaticon.com/512/3135/3135715.png';
+  myBio=localStorage.getItem('tuys_bio_'+s)||'Өзім туралы...';
+  localStorage.setItem('tuys_name',myName);
+  showApp();
+}
+document.getElementById('kiruBtn').addEventListener('click',kiru);
+document.getElementById('myCode').addEventListener('keydown',function(e){if(e.key==='Enter') kiru();});
 if(myName) showApp();
+// ===== ЖҮКТЕУ БАҚЫЛАУ ЖҮЙЕСІ =====
+var uploadState={active:false, paused:false, cancelled:false, postId:null, chunks:[], doneIdx:[], totalChunks:0, startTime:0, lastBytes:0, lastTime:0, retryCount:0, postText:'', thumb:''};
+function logUpload(msg){ var el=document.getElementById('uploadLog'); if(el) el.innerText=(new Date().toLocaleTimeString()+' - '+msg+'\n')+el.innerText.slice(0,1000); }
+function saveUploadState(){ try{ localStorage.setItem('tuys_upload_state', JSON.stringify({postId:uploadState.postId, doneIdx:uploadState.doneIdx, totalChunks:uploadState.totalChunks, postText:uploadState.postText, thumb:uploadState.thumb, tmpType:tmpType})); }catch(e){} }
+function clearUploadState(){ try{ localStorage.removeItem('tuys_upload_state'); localStorage.removeItem('tuys_upload_data'); }catch(e){} }
+function checkResume(){ try{ var s=JSON.parse(localStorage.getItem('tuys_upload_state')||'null'); if(s && s.postId && s.doneIdx.length < s.totalChunks){ document.getElementById('resumeBox').classList.add('active'); document.getElementById('resumeText').innerText='Жүктелгені: '+s.doneIdx.length+' / '+s.totalChunks+' бөлік • '+Math.round(s.doneIdx.length/s.totalChunks*100)+'% дайын. Жалғастырасың ба?'; } }catch(e){} }
+function updateUploadUI(done, total, uploadedBytes, totalBytes){
+  var pct=total?Math.round(done/total*100):0;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('uploadDetail').innerText=pct+'% • '+done+' / '+total+' бөлік • '+(uploadedBytes/1024/1024).toFixed(1)+' / '+(totalBytes/1024/1024).toFixed(1)+' МБ';
+  var now=Date.now(); var elapsed=(now-uploadState.startTime)/1000;
+  if(elapsed>2){ var speed=uploadedBytes/elapsed; var remain=totalBytes-uploadedBytes; var eta= speed>0 ? Math.ceil(remain/speed) : 0; document.getElementById('uploadSpeed').innerText='⚡ Жылдамдық: '+(speed/1024/1024).toFixed(2)+' МБ/сек'; document.getElementById('uploadETA').innerText='⏳ Қалған уақыт: ~'+eta+' сек'; }
+  document.getElementById('uploadStatus').innerText = uploadState.paused ? '⏸️ Тоқтатылды - '+pct+'%' : '📤 Жүктелуде... '+pct+'%';
+}
+window.addEventListener('beforeunload', function(e){ if(uploadState.active && !uploadState.paused){ e.preventDefault(); e.returnValue='Видео жүктеліп жатыр! Шығып кетсең, тоқтап қалады. Жалғастыру үшін бетте қал!'; return e.returnValue; } });
+function togglePauseUpload(){ uploadState.paused=!uploadState.paused; document.getElementById('pauseBtn').innerText=uploadState.paused?'▶️ Жалғастыру':'⏸️ Тоқтату'; document.getElementById('uploadStatus').innerText=uploadState.paused?'⏸️ Тоқтатылды':'📤 Жүктелуде...'; logUpload(uploadState.paused?'Тоқтатылды':'Жалғастырылды'); if(!uploadState.paused && uploadState.active) doUploadChunks(); }
+function cancelUpload(deleteResume){ uploadState.cancelled=true; uploadState.active=false; document.getElementById('uploadBox').classList.remove('active'); document.getElementById('publishBtn').disabled=false; document.getElementById('publishBtn').innerText='✦ Жариялау'; document.getElementById('uploadErr').innerText='Жүктеу тоқтатылды'; if(deleteResume) clearUploadState(); document.getElementById('resumeBox').classList.remove('active'); logUpload('Болдырмау басылды'); }
+async function retryUpload(){ document.getElementById('retryBtn').classList.add('hide'); uploadState.retryCount=0; uploadState.cancelled=false; uploadState.paused=false; await doUploadChunks(); }
+async function resumeUpload(){ try{ var s=JSON.parse(localStorage.getItem('tuys_upload_state')||'null'); var data=localStorage.getItem('tuys_upload_data'); if(!s||!data){ alert('Сақталған видео табылмады, қайта таңда'); return; } tmpPreview=data; tmpType=s.tmpType||'video'; tmpThumb=s.thumb||''; uploadState.postId=s.postId; uploadState.doneIdx=s.doneIdx||[]; uploadState.totalChunks=s.totalChunks; uploadState.postText=s.postText||''; document.getElementById('postText').value=uploadState.postText; uploadState.active=true; uploadState.cancelled=false; uploadState.paused=false; uploadState.startTime=Date.now(); document.getElementById('resumeBox').classList.remove('active'); document.getElementById('uploadBox').classList.add('active'); document.getElementById('publishBtn').disabled=true; logUpload('Жалғастыру: '+uploadState.doneIdx.length+'/'+uploadState.totalChunks+' бөліктен басталды'); await doUploadChunks(); }catch(e){ alert('Жалғастыру болмады: '+e.message); } }
+async function doUploadChunks(){
+  if(!db) return;
+  var chunks=splitChunks(tmpPreview);
+  uploadState.chunks=chunks; uploadState.totalChunks=chunks.length;
+  var totalBytes=tmpPreview.length;
+  var idx=0;
+  while(idx < chunks.length){
+    if(uploadState.cancelled) return;
+    if(uploadState.paused){ await new Promise(function(r){setTimeout(r,500)}); continue; }
+    if(uploadState.doneIdx.indexOf(idx)>=0){ idx++; continue; }
+    var ok=false; var tries=0;
+    while(!ok && tries<3 && !uploadState.cancelled && !uploadState.paused){
+      try{
+        await db.collection(CHUNK).add({postId:uploadState.postId, idx:idx, data:chunks[idx]});
+        ok=true;
+      }catch(e){
+        tries++; logUpload('Бөлік '+idx+' қате, қайта көру '+tries+'/3: '+e.message);
+        await new Promise(function(r){setTimeout(r,1500)});
+        if(tries>=3){ document.getElementById('uploadErr').innerText='Интернет үзілді! Жалғастыру басылғанша күтуде... (Бөлік '+idx+')'; document.getElementById('uploadStatus').innerText='📶 Интернет жоқ - күтуде...'; document.getElementById('retryBtn').classList.remove('hide'); saveUploadState(); return; }
+      }
+    }
+    if(ok){ uploadState.doneIdx.push(idx); saveUploadState(); var uploaded=uploadState.doneIdx.length*chunks[0].length; updateUploadUI(uploadState.doneIdx.length, chunks.length, uploaded, totalBytes); logUpload('Бөлік '+idx+' OK ('+uploadState.doneIdx.length+'/'+chunks.length+')'); }
+    idx++;
+    await new Promise(function(r){setTimeout(r,50)});
+  }
+  if(uploadState.doneIdx.length>=chunks.length){
+    document.getElementById('uploadStatus').innerText='✅ Дайын!';
+    document.getElementById('postMsg').innerText='✅ Шықты!';
+    document.getElementById('uploadBox').classList.remove('active');
+    clearUploadState(); uploadState.active=false;
+    tmpPreview=''; tmpThumb=''; document.getElementById('postText').value=''; document.getElementById('preview').innerHTML='';
+    document.getElementById('publishBtn').disabled=false; document.getElementById('publishBtn').innerText='✦ Жариялау';
+    logUpload('Толық жүктелді!');
+    setTimeout(function(){bet(1)},700);
+  }
+}
 function openModal(p){if(!p) return; if(p.type==='video' && !p.media) return alert('Видео әлі жүктелуде, біраз күт...'); currentPostId=p.id; if(p.type==='video'){document.getElementById('modalContent').innerHTML='<video src="'+p.media+'" controls autoplay playsinline '+(p.thumb?'poster="'+p.thumb+'"':'')+' style="width:100%"></video>';} else {document.getElementById('modalContent').innerHTML='<img src="'+p.media+'">';} document.getElementById('modalText').innerText='@'+p.author+' • '+p.text; document.getElementById('modalDelBtn').style.display=(p.author===myName?'block':'none'); document.getElementById('modal').classList.remove('hide');}
 function closeModal(){document.getElementById('modal').classList.add('hide'); document.getElementById('modalContent').innerHTML=''; currentPostId=null;}
 function deleteCurrentPost(){if(!currentPostId) return; var p=posts.find(function(x){return x.id===currentPostId}); if(!p||p.author!==myName) return alert('Өзіңдікін ғана өшіре аласың!'); if(!confirm('Өшіру керек пе?')) return; var id=currentPostId; closeModal(); deletedIds.push(id); localStorage.setItem('tuys_deleted',JSON.stringify(deletedIds)); posts=posts.filter(function(x){return x.id!==id}); render(); if(db){db.collection(CHUNK).where('postId','==',id).get().then(function(s){s.forEach(function(doc){doc.ref.delete()}); return db.collection(COL).doc(id).delete();});}}
@@ -189,11 +292,14 @@ function gridThumb(p){ if(p.type==='video'){ if(p.thumb) return '<img src="'+p.t
 function openOther(name){currentOther=name; document.getElementById('otherName').innerText=name; document.getElementById('otherId').innerText='ID: '+idOf(name)+' • '+posts.filter(function(p){return p.author===name}).length+' видео'; document.getElementById('otherAvatar').src=av(name); document.getElementById('otherBio').innerText=bioOf(name); document.getElementById('otherFollowBtn').innerText=isFollowing(name)?'Жазылған ✓':'Жазылу'; var list=posts.filter(function(p){return p.author===name}); var h=''; if(!list.length) h='<p style="color:#999">Әлі видео жоқ</p>'; list.forEach(function(p){h+='<div onclick="openModalById(\''+p.id+'\')">'+gridThumb(p)+'</div>';}); document.getElementById('otherPosts').innerHTML=h; document.getElementById('otherProfile').classList.remove('hide');}
 function closeOther(){document.getElementById('otherProfile').classList.add('hide');}
 function openChatFromProfile(){if(!currentOther) return; var n=currentOther; closeOther(); if(norm(n)===norm(myName)) return alert('⛔ Өзің!'); if(!people.some(function(p){return norm(p.name)===norm(n)})){people.push({name:n,desc:'Туыс',uid:idOf(n)}); localStorage.setItem('tuys_people_v2',JSON.stringify(people)); renderChatList();} openChat(n,idOf(n));}
-function openModalById(id){var p=posts.find(function(x){return x.id===id}); if(p) openModal(p);}
+function openModalById(id){var p=posts.find(function(x){return x.id===id}); if(p) openModal(p); addView(id);}
 function render(){
+var feedPosts=getFeedPosts();
 var h='';
-if(posts.length===0) h='<div style="height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center"><div style="font-size:70px">🎬</div><h2>Әлі видео жоқ</h2><p style="color:#aaa;margin-top:8px">+ басып бірінші видео сал</p></div>';
-posts.forEach(function(p){
+if(feedPosts.length===0){
+  h='<div style="height:calc(100vh - 60px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center"><div style="font-size:70px">🎬</div><h2>Әлі видео жоқ</h2><p style="color:#aaa;margin-top:8px">+ басып бірінші видео сал</p></div>';
+}
+feedPosts.forEach(function(p){
 var isL=likedIds.indexOf(p.id)>=0, isS=savedIds.indexOf(p.id)>=0;
 var media='';
 if(p.type==='video'){
@@ -214,10 +320,43 @@ function toggleMenu(e){e.stopPropagation(); document.getElementById('hiddenMenu'
 document.addEventListener('click',function(){var m=document.getElementById('hiddenMenu'); if(m) m.classList.add('hide');});
 function editProfile(){var b=prompt('Өзің туралы жаз:',myBio); if(b!==null){myBio=b; saveMyProfile(); document.getElementById('bioText').innerText=myBio;}}
 document.getElementById('avatarInput').addEventListener('change',function(e){var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(ev){compressImage(ev.target.result,function(c){myAvatar=c; saveMyProfile(); document.getElementById('myAvatar').src=myAvatar; render();});}; r.readAsDataURL(f); e.target.value='';});
-document.getElementById('postFile').addEventListener('change',function(e){var f=e.target.files[0]; if(!f) return; if(f.size>50*1024*1024){alert('50МБ-тан үлкен!'); e.target.value=''; return;} tmpType=f.type.indexOf('video')===0?'video':'image'; tmpThumb=''; var r=new FileReader(); r.onload=function(ev){var d=ev.target.result; if(tmpType==='image'){compressImage(d,function(c){tmpPreview=c; document.getElementById('fileInfo').innerText='Сурет дайын ✅'; document.getElementById('preview').innerHTML='<img src="'+c+'" style="width:100%;border-radius:12px">';});} else {tmpPreview=d; document.getElementById('fileInfo').innerText='Видео ✅ '+(f.size/1024/1024).toFixed(1)+' МБ - превью жасалуда...'; document.getElementById('preview').innerHTML='<video src="'+d+'" controls style="width:100%;max-height:300px;border-radius:12px"></video>'; makeVideoThumb(d,function(thumb){tmpThumb=thumb||''; if(tmpThumb){document.getElementById('fileInfo').innerText='Видео ✅ Превью дайын ✅';}});}}; r.readAsDataURL(f);});
-async function postJasau(){var t=document.getElementById('postText').value||'Жаңа видео ❤️'; if(!tmpPreview){alert('Алдымен видео / сурет таңда!');return;} if(!db){alert('Firebase қосылмаған!');return;} var btn=document.getElementById('publishBtn'); btn.disabled=true; btn.innerText='Жүктелуде...'; document.getElementById('uploadErr').innerText=''; var chunks=splitChunks(tmpPreview); var thumbToSave=tmpThumb||''; function done(){document.getElementById('postMsg').innerText='✅ Шықты!'; document.getElementById('progressWrap').style.display='none'; tmpPreview=''; tmpThumb=''; document.getElementById('postText').value=''; document.getElementById('preview').innerHTML=''; btn.disabled=false; btn.innerText='✦ Жариялау'; setTimeout(function(){bet(1)},700);} try{ if(chunks.length<=1){ document.getElementById('progressWrap').style.display='block'; document.getElementById('progressBar').style.width='50%'; await db.collection(COL).add({author:myName,text:t,type:tmpType,media:tmpPreview,thumb:thumbToSave,likes:0,ts:Date.now(),chunked:false}); document.getElementById('progressBar').style.width='100%'; done(); } else { document.getElementById('progressWrap').style.display='block'; var ref=await db.collection(COL).add({author:myName,text:t,type:tmpType,media:'',thumb:thumbToSave,likes:0,ts:Date.now(),chunked:true}); for(var i=0;i<chunks.length;i+=3){ var batch=chunks.slice(i,i+3); await Promise.all(batch.map(function(ch,idx){return db.collection(CHUNK).add({postId:ref.id,idx:i+idx,data:ch});})); var pct=Math.round(((i+batch.length)/chunks.length)*100); document.getElementById('progressBar').style.width=pct+'%'; document.getElementById('progressText').innerText='Жүктелуде... '+pct+'%'; await new Promise(function(r){setTimeout(r,80)}); } done(); } }catch(e){document.getElementById('uploadErr').innerText='Қате: '+e.message; btn.disabled=false; btn.innerText='✦ Жариялау';}}
-function bet(n){['p1','p2','pUpload','p3'].forEach(function(id){document.getElementById(id).classList.add('hide')}); if(n===0) document.getElementById('pUpload').classList.remove('hide'); if(n===1) document.getElementById('p1').classList.remove('hide'); if(n===2) document.getElementById('p2').classList.remove('hide'); if(n===3) document.getElementById('p3').classList.remove('hide'); ['n1','n2','n3'].forEach(function(id){document.getElementById(id).classList.remove('on')}); if(n===1) document.getElementById('n1').classList.add('on'); if(n===2) document.getElementById('n2').classList.add('on'); if(n===3) document.getElementById('n3').classList.add('on');}
-function shigu(){if(!confirm('Шығу керек пе?')) return; localStorage.removeItem('tuys_name'); location.reload();}
+document.getElementById('postFile').addEventListener('change',function(e){var f=e.target.files[0]; if(!f) return; if(f.size>100*1024*1024){alert('100МБ-тан үлкен!'); e.target.value=''; return;} tmpType=f.type.indexOf('video')===0?'video':'image'; tmpThumb=''; var r=new FileReader(); r.onload=function(ev){var d=ev.target.result; if(tmpType==='image'){compressImage(d,function(c){tmpPreview=c; document.getElementById('fileInfo').innerText='Сурет дайын ✅'; document.getElementById('preview').innerHTML='<img src="'+c+'" style="width:100%;border-radius:12px">';});} else {tmpPreview=d; document.getElementById('fileInfo').innerText='Видео ✅ '+(f.size/1024/1024).toFixed(1)+' МБ - превью жасалуда...'; document.getElementById('preview').innerHTML='<video src="'+d+'" controls style="width:100%;max-height:300px;border-radius:12px"></video>'; makeVideoThumb(d,function(thumb){tmpThumb=thumb||''; if(tmpThumb){document.getElementById('fileInfo').innerText='Видео ✅ Превью дайын ✅';}});}}; r.readAsDataURL(f);});
+async function postJasau(){
+  var t=document.getElementById('postText').value||'Жаңа видео ❤️';
+  if(!tmpPreview){alert('Алдымен видео / сурет таңда!');return;}
+  if(!db){alert('Firebase қосылмаған!');return;}
+  if(uploadState.active){alert('Қазір жүктеліп жатыр, күте тұр!');return;}
+  var btn=document.getElementById('publishBtn'); btn.disabled=true; btn.innerText='Жүктелуде...';
+  document.getElementById('uploadErr').innerText=''; document.getElementById('postMsg').innerText='';
+  document.getElementById('uploadLog').innerText='';
+  var chunks=splitChunks(tmpPreview);
+  logUpload('Басталды: '+(tmpPreview.length/1024/1024).toFixed(1)+' МБ, '+chunks.length+' бөлік');
+  try{
+    if(chunks.length<=1){
+      document.getElementById('uploadBox').classList.add('active');
+      document.getElementById('uploadStatus').innerText='📤 Жүктелуде... 50%';
+      document.getElementById('progressBar').style.width='50%';
+      await db.collection(COL).add({author:myName,text:t,type:tmpType,media:tmpPreview,thumb:tmpThumb||'',likes:0,views:0,ts:Date.now(),chunked:false});
+      document.getElementById('uploadStatus').innerText='✅ Дайын!';
+      document.getElementById('postMsg').innerText='✅ Шықты!';
+      document.getElementById('uploadBox').classList.remove('active');
+      tmpPreview=''; tmpThumb=''; document.getElementById('postText').value=''; document.getElementById('preview').innerHTML='';
+      btn.disabled=false; btn.innerText='✦ Жариялау';
+      setTimeout(function(){bet(1)},700);
+    } else {
+      var ref=await db.collection(COL).add({author:myName,text:t,type:tmpType,media:'',thumb:tmpThumb||'',likes:0,views:0,ts:Date.now(),chunked:true});
+      uploadState={active:true, paused:false, cancelled:false, postId:ref.id, chunks:chunks, doneIdx:[], totalChunks:chunks.length, startTime:Date.now(), lastBytes:0, lastTime:0, retryCount:0, postText:t, thumb:tmpThumb||''};
+      try{ localStorage.setItem('tuys_upload_data', tmpPreview); }catch(e){ logUpload('Ескерту: видео өте үлкен, телефон жадында сақталмады'); }
+      saveUploadState();
+      document.getElementById('uploadBox').classList.add('active');
+      document.getElementById('pauseBtn').innerText='⏸️ Тоқтату';
+      logUpload('Пост жасалды, ID: '+ref.id);
+      await doUploadChunks();
+    }
+  }catch(e){ document.getElementById('uploadErr').innerText='Қате: '+e.message; document.getElementById('retryBtn').classList.remove('hide'); btn.disabled=false; btn.innerText='✦ Жариялау'; logUpload('ҚАТЕ: '+e.message); }
+}
+function bet(n){if(uploadState.active && !uploadState.paused && n!==0){ if(!confirm('Видео жүктеліп жатыр! Басқа бетке өтсең, тоқтап қалады. Өту керек пе?')) return; togglePauseUpload(); } ['p1','p2','pUpload','p3'].forEach(function(id){document.getElementById(id).classList.add('hide')}); if(n===0) document.getElementById('pUpload').classList.remove('hide'); if(n===1) document.getElementById('p1').classList.remove('hide'); if(n===2) document.getElementById('p2').classList.remove('hide'); if(n===3) document.getElementById('p3').classList.remove('hide'); ['n1','n2','n3'].forEach(function(id){document.getElementById(id).classList.remove('on')}); if(n===1) document.getElementById('n1').classList.add('on'); if(n===2) document.getElementById('n2').classList.add('on'); if(n===3) document.getElementById('n3').classList.add('on');}
+function shigu(){if(uploadState.active){alert('Алдымен жүктеуді тоқтат!');return;} if(!confirm('Шығу керек пе?')) return; localStorage.removeItem('tuys_name'); location.reload();}
 </script>
 </body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           </html>
+  </html>
