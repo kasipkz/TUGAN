@@ -215,7 +215,7 @@ try{
   document.getElementById('progressWrap').style.display='none';
   tmpPreview=''; tmpThumb='';
   document.getElementById('postText').value='';
-var ref=document.getElementById('preview').innerHTML='';
+document.getElementById('preview').innerHTML='';
 btn.disabled=false;
 btn.innerText='✦ Жариялау';
 setTimeout(function(){bet(1)},700);}catch(e){document.getElementById('uploadErr').innerText='Қате: '+e.message; document.getElementById('retryBtn').style.display='inline-block'; btn.disabled=false; btn.innerText='✦ Жариялау';}}
