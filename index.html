@@ -203,10 +203,16 @@ async function postJasau(){var t=document.getElementById('postText').value||'Ж�
 let videoUrl=tmpPreview;
 try{
   let blob=await (await fetch(tmpPreview)).blob();
-  let ref=firebase.storage().ref('videos/'+Date.now());
-  await ref.put(blob);
-  videoUrl=await ref.getDownloadURL();
-
+  let form = new FormData();
+  form.append('file', blob);
+  form.append('upload_preset', 'tugan_upload');
+  let up = await fetch('https://api.cloudinary.com/v1_1/smuxxrr9/auto/upload', {
+    method:'POST',
+    body: form
+  });
+  let upJson = await up.json();
+  if(!upJson.secure_url) throw new Error('Cloudinary қате: ' + JSON.stringify(upJson));
+  videoUrl = upJson.secure_url;
   document.getElementById('progressWrap').style.display='block';
   document.getElementById('progressBar').style.width='50%';
   await db.collection(COL).add({author:myName,text:t,type:tmpType,media:videoUrl,thumb:thumbToSave,likes:0,views:0,ts:Date.now(),chunked:false});
