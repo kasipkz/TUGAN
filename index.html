@@ -3,43 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kasip - Сурет жүктеу</title>
+<title>Сурет жүктеу - URL алу</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:sans-serif;text-align:center;padding:20px;background:#fff5f7}
-h1{color:#e91e63}
-.box{border:2px dashed #e91e63;padding:20px;border-radius:15px;background:white}
-img{width:100%;max-width:300px;border-radius:12px;margin:10px 0}
-button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px}
+body{font-family:sans-serif;text-align:center;padding:20px;background:#f5f5f5}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+img{width:100%;border-radius:12px;margin:15px 0;display:none}
+input{margin:15px 0}
+button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
+.urlbox{background:#eee;padding:12px;border-radius:10px;word-break:break-all;font-size:13px;margin-top:15px;display:none}
+#copyBtn{background:#25D366}
 </style>
 </head>
 <body>
-<h1>🌸 Гүл дүкені 🌸</h1>
-<p>Суретіңді жүкте, клиент көреді</p>
 <div class="box">
-<input type="file" id="file" accept="image/*">
-<br><br>
-<button onclick="load()">Суретті көрсету</button>
-<br><br>
-<img id="show" style="display:none">
-<p id="msg"></p>
+<h2>📸 Сурет жүктеу</h2>
+<p>Сурет таңда, URL-ін ал</p>
+<input type="file" id="fileInput" accept="image/*">
+<button onclick="upload()">Жүктеу</button>
+<p id="status"></p>
+<img id="preview">
+<div class="urlbox" id="urlBox"></div>
+<button id="copyBtn" onclick="copyUrl()" style="display:none">📋 URL-ді көшіру</button>
 </div>
+
 <script>
-function load(){
-  let f=document.getElementById('file').files[0];
-  if(!f){alert('Алдымен сурет таңда!');return;}
-  let r=new FileReader();
-  r.onload=function(e){
-    let img=document.getElementById('show');
-    img.src=e.target.result;
-    img.style.display='block';
-    document.getElementById('msg').innerText='Дайын! Сурет жүктелді ✅';
-    localStorage.setItem('gul', e.target.result);
-  };
-  r.readAsDataURL(f);
+const SUPABASE_URL = "https://otimrfcvzkecdxvyjinn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_UvWW0pWlysvyODLQ4I01eQ_Z0iK2J__";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let lastUrl = "";
+
+async function upload(){
+  let f = document.getElementById('fileInput').files[0];
+  if(!f){ alert("Алдымен сурет таңда"); return; }
+  document.getElementById('status').innerText = "Жүктелуде... күт";
+  let name = Date.now() + "_" + f.name;
+  let { error } = await client.storage.from('uploads').upload(name, f);
+  if(error){ document.getElementById('status').innerText = "Қате: " + error.message; return; }
+  let { data } = client.storage.from('uploads').getPublicUrl(name);
+  lastUrl = data.publicUrl;
+  document.getElementById('status').innerText = "Дайын ✅";
+  let img = document.getElementById('preview');
+  img.src = lastUrl; img.style.display = "block";
+  let box = document.getElementById('urlBox');
+  box.innerText = lastUrl; box.style.display = "block";
+  document.getElementById('copyBtn').style.display = "block";
 }
-window.onload=function(){
-  let s=localStorage.getItem('gul');
-  if(s){let img=document.getElementById('show');img.src=s;img.style.display='block';}
+function copyUrl(){
+  navigator.clipboard.writeText(lastUrl);
+  alert("Көшірілді ✅");
 }
 </script>
 </body>
