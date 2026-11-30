@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="kk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kasip - Сурет жүктеу</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 body{font-family:sans-serif;text-align:center;padding:20px;background:#fff5f7}
 h1{color:#e91e63}
@@ -25,22 +25,33 @@ button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radiu
 <p id="msg"></p>
 </div>
 <script>
-function load(){
-  let f=document.getElementById('file').files[0];
-  if(!f){alert('Алдымен сурет таңда!');return;}
-  let r=new FileReader();
-  r.onload=function(e){
-    let img=document.getElementById('show');
-    img.src=e.target.result;
-    img.style.display='block';
-    document.getElementById('msg').innerText='Дайын! Сурет жүктелді ✅';
-    localStorage.setItem('gul', e.target.result);
-  };
-  r.readAsDataURL(f);
+const SUPABASE_URL = "https://otimrfcvzkecdxvyjinn.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_UvWW0pWlysvyODLQ4I01eQ_Z0iK2J__";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function load(){
+  let f = document.getElementById('file').files[0];
+  if(!f){ alert('Алдымен сурет таңда!'); return; }
+  document.getElementById('msg').innerText = 'Жүктелуде...';
+  let fileName = Date.now() + "_" + f.name.replaceAll(" ", "_");
+  let { error } = await supabase.storage.from('uploads').upload(fileName, f);
+  if(error){ alert("Қате: " + error.message); return; }
+  let { data } = supabase.storage.from('uploads').getPublicUrl(fileName);
+  let url = data.publicUrl;
+  let img = document.getElementById('show');
+  img.src = url;
+  img.style.display = 'block';
+  document.getElementById('msg').innerText = 'Дайын! Сурет Supabase-ке жүктелді';
+  localStorage.setItem('gul', url);
 }
-window.onload=function(){
-  let s=localStorage.getItem('gul');
-  if(s){let img=document.getElementById('show');img.src=s;img.style.display='block';}
+window.onload = function(){
+  let s = localStorage.getItem('gul');
+  if(s){
+    let img = document.getElementById('show');
+    img.src = s;
+    img.style.display = 'block';
+  }
 }
 </script>
 </body>
