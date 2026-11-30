@@ -9,6 +9,7 @@ body{font-family:sans-serif;text-align:center;padding:20px;background:#f5f5f5}
 .box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
 img{width:100%;border-radius:12px;margin:15px 0;display:none}
 button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;width:100%;margin-top:10px}
+#refreshBtn{background:#666}
 .urlbox{background:#eee;padding:12px;border-radius:10px;word-break:break-all;font-size:13px;margin-top:15px;display:none}
 #copyBtn{background:#25D366}
 </style>
@@ -19,6 +20,7 @@ button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radiu
 <p>Сурет таңда, URL-ін ал</p>
 <input type="file" id="fileInput" accept="image/*">
 <button onclick="upload()">Жүктеу</button>
+<button id="refreshBtn" onclick="refreshPage()">🔄 Жаңарту</button>
 <p id="status"></p>
 <img id="preview">
 <div class="urlbox" id="urlBox"></div>
@@ -36,7 +38,7 @@ async function upload(){
   try{
     let res = await fetch("https://tmpfiles.org/api/v1/upload", {method:"POST", body:form});
     let json = await res.json();
-    lastUrl = json.data.url;
+    lastUrl = json.data.url.replace("tmpfiles.org/", "tmpfiles.org/dl/");
     document.getElementById('status').innerText = "Дайын ✅";
     let img = document.getElementById('preview');
     img.src = lastUrl; img.style.display = "block";
@@ -44,12 +46,22 @@ async function upload(){
     box.innerText = lastUrl; box.style.display = "block";
     document.getElementById('copyBtn').style.display = "block";
   }catch(e){
-    document.getElementById('status').innerText = "Қате: " + e.message + " - Wi-Fi-ға қосылып қайта көр";
+    document.getElementById('status').innerText = "Қате: " + e.message;
   }
 }
 function copyUrl(){
   navigator.clipboard.writeText(lastUrl);
   alert("Көшірілді ✅");
+}
+function refreshPage(){
+  document.getElementById('fileInput').value = "";
+  document.getElementById('status').innerText = "";
+  document.getElementById('preview').style.display = "none";
+  document.getElementById('preview').src = "";
+  document.getElementById('urlBox').style.display = "none";
+  document.getElementById('urlBox').innerText = "";
+  document.getElementById('copyBtn').style.display = "none";
+  lastUrl = "";
 }
 </script>
 </body>
