@@ -33,7 +33,7 @@ const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 async function load(){
   let f = document.getElementById('file').files[0];
   if(!f){ alert('Алдымен сурет таңда!'); return; }
-  document.getElementById('msg').innerText = 'Жүктелуде...';
+  
   let fileName = Date.now() + "_" + f.name.replaceAll(" ", "_");
   let { error } = await supabase.storage.from('uploads').upload(fileName, f);
   if(error){ alert("Қате: " + error.message); return; }
@@ -42,7 +42,7 @@ async function load(){
   let img = document.getElementById('show');
   img.src = url;
   img.style.display = 'block';
-  document.getElementById('msg').innerText = 'Дайын! Сурет Supabase-ке жүктелді';
+  
   localStorage.setItem('gul', url);
 }
 window.onload = function(){
