@@ -19,30 +19,29 @@ button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radiu
 <div class="box">
 <input type="file" id="file" accept="image/*">
 <br><br>
-<button onclick="load()">Суретті көрсету</button>
+<button onclick="showImage()">Суретті көрсету</button>
 <br><br>
 <img id="show" style="display:none">
 <p id="msg"></p>
 </div>
 <script>
 const SUPABASE_URL = "https://otimrfcvzkecdxvyjinn.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_UvWW0pWlysvyODLQ4I01eQ_Z0iK2J__";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const myClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-async function load(){
+async function showImage(){
   let f = document.getElementById('file').files[0];
   if(!f){ alert('Алдымен сурет таңда!'); return; }
-  
+  document.getElementById('msg').innerText = 'Жүктелуде...';
   let fileName = Date.now() + "_" + f.name.replaceAll(" ", "_");
-  let { error } = await supabase.storage.from('uploads').upload(fileName, f);
-  if(error){ alert("Қате: " + error.message); return; }
-  let { data } = supabase.storage.from('uploads').getPublicUrl(fileName);
+  let { error } = await myClient.storage.from('uploads').upload(fileName, f);
+  if(error){ alert("Қате: " + error.message); document.getElementById('msg').innerText = ''; return; }
+  let { data } = myClient.storage.from('uploads').getPublicUrl(fileName);
   let url = data.publicUrl;
   let img = document.getElementById('show');
   img.src = url;
   img.style.display = 'block';
-  
+  document.getElementById('msg').innerText = 'Дайын!';
   localStorage.setItem('gul', url);
 }
 window.onload = function(){
