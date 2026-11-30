@@ -3,44 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kasip - Гүл дүкені</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Kasip - Сурет жүктеу</title>
 <style>
 body{font-family:sans-serif;text-align:center;padding:20px;background:#fff5f7}
 h1{color:#e91e63}
 .box{border:2px dashed #e91e63;padding:20px;border-radius:15px;background:white}
 img{width:100%;max-width:300px;border-radius:12px;margin:10px 0}
-button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;margin:5px}
+button{background:#e91e63;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px}
 </style>
 </head>
 <body>
 <h1>🌸 Гүл дүкені 🌸</h1>
-<p>Жаңа гүлдер</p>
-<div class="box" id="gallery">
-<p id="msg">Жүктелуде...</p>
+<p>Суретіңді жүкте, клиент көреді</p>
+<div class="box">
+<input type="file" id="file" accept="image/*">
+<br><br>
+<button onclick="load()">Суретті көрсету</button>
+<br><br>
+<img id="show" style="display:none">
+<p id="msg"></p>
 </div>
-<br>
-<button onclick="loadGallery()">🔄 Жаңарту</button>
 <script>
-const SUPABASE_URL = "https://otimrfcvzkecdxvyjinn.supabase.co";
-const SUPABASE_KEY = "sb_publishable_UvWW0pWlysvyODLQ4I01eQ_Z0iK2J__";
-const myClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-async function loadGallery(){
-  document.getElementById('msg').innerText = 'Жүктелуде...';
-  let { data, error } = await myClient.storage.from('uploads').list('', {limit: 100, sortBy: {column: 'created_at', order: 'desc'}});
-  let gal = document.getElementById('gallery');
-  if(error){ document.getElementById('msg').innerText = 'Қате: ' + error.message; return; }
-  if(!data || data.length==0){ document.getElementById('msg').innerText = 'Әлі сурет жоқ'; return; }
-  gal.innerHTML = '';
-  data.forEach(f=>{
-    let { data: u } = myClient.storage.from('uploads').getPublicUrl(f.name);
-    let img = document.createElement('img');
-    img.src = u.publicUrl;
-    gal.appendChild(img);
-  });
+function load(){
+  let f=document.getElementById('file').files[0];
+  if(!f){alert('Алдымен сурет таңда!');return;}
+  let r=new FileReader();
+  r.onload=function(e){
+    let img=document.getElementById('show');
+    img.src=e.target.result;
+    img.style.display='block';
+    document.getElementById('msg').innerText='Дайын! Сурет жүктелді ✅';
+    localStorage.setItem('gul', e.target.result);
+  };
+  r.readAsDataURL(f);
 }
-loadGallery();
+window.onload=function(){
+  let s=localStorage.getItem('gul');
+  if(s){let img=document.getElementById('show');img.src=s;img.style.display='block';}
+}
 </script>
 </body>
 </html>
